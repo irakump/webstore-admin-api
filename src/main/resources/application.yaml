@@ -1,0 +1,26 @@
+spring:
+  jpa:
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+        ddl-auto: validate # tarkistaa vastaako tietokannan rakenne Java-entityitä, mutta ei muokkaa tai luo tauluja.
+
+  application:
+    name: webstore-admin-api
+    #name: demo # testi entitydemoa varten, will be removed
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+    # Demo application values for testing database connections, will be removed
+    #url: ${DB_URL_DEMO}
+    #username: ${DB_USERNAME_DEMO}
+    #password: ${DB_PASSWORD_DEMO}
+
+server:
+  port: ${SERVER_PORT} # Configuration to use certain port
+
+
