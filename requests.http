@@ -1,0 +1,30 @@
+### Create new product
+POST http://localhost:8081/products
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "description": "This is a test product",
+  "price": 19.99,
+  "stockQuantity": 20,
+  "categoryId": 1,
+  "supplierId": 1
+}
+
+### Update existing product
+# All fields must be sent but category or supplier id's cannot be updated (for now)
+PUT http://localhost:8081/products/1002
+Content-Type: application/json
+
+{
+  "name": "Test Product Updated",
+  "description": "This is an updated description",
+  "price": 21.69,
+  "stockQuantity": 20,
+  "categoryId": 1,
+  "supplierId": 1
+}
+
+### Remove product
+# Note: create new product and change its id to path before removing
+DELETE http://localhost:8081/products/1003
