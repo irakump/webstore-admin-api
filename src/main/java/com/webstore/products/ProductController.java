@@ -11,8 +11,7 @@ import java.util.List;
 public class ProductController {
     private final ProductService productService;
 
-    public ProductController(ProductRepository repository, ProductService service) {
-        this.repository = repository;
+    public ProductController(ProductService service) {
         this.productService = service;
     }
 
