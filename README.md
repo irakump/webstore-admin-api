@@ -1,3 +1,66 @@
 # Webstore Admin API
 
 This API is a personal assignment part of a database solutions course. It's purpose is to provide API endpoints for webstore's admin users.
+
+## API Endpoints
+
+### Product management
+
+| HTTP method | Endpoint | Description | Example |
+|---|---|---|---|
+| GET | `/products` | Retrieves all products | `/products` |
+| GET | `/products/{id}` | Retrieves a product by ID | `/products/5` |
+| GET | `/products/category/{categoryId}` | Retrieves products in a category | `/products/category/2` |
+| GET | `/products/supplier/{supplierId}` | Retrieves products from a supplier | `/products/supplier/3` |
+| GET | `/products?stockQuantity={quantity}&operator={operator}` | Filters products by stock quantity | `/products?stockQuantity=21&operator=lt` |
+| POST | `/products` | Adds a new product | See example below |
+| PUT | `/products/{id}` | Updates a product | See example below |
+| DELETE | `/products/{id}` | Deletes a product | `/products/5` |
+
+#### Filtering by stock quantity
+
+Products can be filtered by stock quantity using the
+`stockQuantity` and `operator` query parameters.
+
+Supported operators:
+
+- `lt` = less than (`<`)
+- `gt` = greater than (`>`)
+
+For example:
+
+```http
+GET /products?stockQuantity=21&operator=lt
+```
+
+#### Create a new product
+
+```http
+POST /products
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "description": "This is a test product",
+  "price": 19.99,
+  "stockQuantity": 20,
+  "categoryId": 1,
+  "supplierId": 1
+}
+```
+
+#### Update a product
+
+```http
+PUT /products/1005
+Content-Type: application/json
+
+{
+  "name": "Updated Test Product",
+  "description": "This is an updated description",
+  "price": 21.69,
+  "stockQuantity": 20,
+  "categoryId": 1,
+  "supplierId": 1
+}
+```
