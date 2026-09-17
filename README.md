@@ -64,3 +64,34 @@ Content-Type: application/json
   "supplierId": 1
 }
 ```
+
+### Category management
+| HTTP method | Endpoint                                       | Description                        | Example           |
+|---|------------------------------------------------|------------------------------------|-------------------|
+| GET | `/categories`                                  | Retrieves all categories           | `/categories`     |
+| GET | `/categories/{id}`                             | Retrieves a category by ID         | `/categories/3`   |
+| POST | `/categories`                                  | Adds a new category                | See example below |
+| PUT | `/categories/{id}`                             | Updates a category                 | See example below |
+| DELETE | `/categories/{id}`                                       | Deletes a category                         | `/categories/11`  |
+
+#### Create a category
+```http
+POST /categories
+Content-Type: application/json
+
+{
+"name": "New category",
+"description": "A description of this category"
+}
+```
+
+#### Update a category
+```http
+PUT /categories/11
+Content-Type: application/json
+
+{
+"name": "Updated category",
+"description": "This description is updated"
+}
+```
