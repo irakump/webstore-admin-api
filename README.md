@@ -130,3 +130,44 @@ Content-Type: application/json
   "phone": "0401111311"
 }
 ```
+
+### CustomerAddress management
+
+| HTTP method | Endpoint                                   | Description                           | Example                         |
+| ----------- | ------------------------------------------ | ------------------------------------- |---------------------------------|
+| GET         | `/customeraddresses/{id}`                  | Retrieves a customer address by ID    | `/customeraddresses/100002`     |
+| GET         | `/customeraddresses/customer/{customerId}` | Retrieves all addresses of a customer | `/customeraddresses/customer/8` |
+| POST        | `/customeraddresses`                       | Adds a new customer address           | See example below               |
+| PUT         | `/customeraddresses/{id}`                  | Updates a customer address            | See example below               |
+| DELETE      | `/customeraddresses/{id}`                  | Deletes a customer address            | `/customeraddresses/100002`     |
+
+#### Create a customer address
+
+```http
+POST /customeraddresses
+Content-Type: application/json
+
+{
+  "customerId": 11,
+  "streetAddress": "Mannerheimintie 20",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+```
+
+#### Update a customer address
+
+```http
+PUT /customeraddresses/100002
+Content-Type: application/json
+
+{
+  "customerId": 11,
+  "streetAddress": "Updated Address 123",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+```
+
