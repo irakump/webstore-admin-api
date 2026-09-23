@@ -29,7 +29,7 @@ public class CategoryController {
      * Gets a category by id
      *
      * @param id the ID of the category to get
-     * @return the requested category
+     * @return a HTTP response containing the requested category
      */
     @GetMapping("/{id}")
     public ResponseEntity<Category> getCategoryById(@PathVariable Integer id) {
@@ -53,7 +53,7 @@ public class CategoryController {
      * Update a category
      *
      * @param id the ID of category to be updated
-     * @param category the category as JSON format with name and/or description
+     * @param category the category as JSON format with name and description
      *
      * @return updated category entity
      */
