@@ -18,8 +18,6 @@ public class Customer {
     private String email;
     private String phone;
 
-    // TODO: liitä tähän customeraddressess-taulu jotta saa osoitteen
-
     public Integer getId() {
         return id;
     }
