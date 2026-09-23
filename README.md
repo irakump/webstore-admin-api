@@ -171,3 +171,41 @@ Content-Type: application/json
 }
 ```
 
+### SupplierAddress management
+
+| HTTP method | Endpoint | Description | Example |
+|---|---|---|---|
+| GET | `/supplieraddresses/{id}` | Retrieves a supplier address by ID | `/supplieraddresses/1` |
+| GET | `/supplieraddresses/supplier/{supplierId}` | Retrieves all addresses of a supplier | `/supplieraddresses/supplier/1` |
+| POST | `/supplieraddresses` | Adds a new supplier address | See example below |
+| PUT | `/supplieraddresses/{id}` | Updates a supplier address | See example below |
+| DELETE | `/supplieraddresses/{id}` | Deletes a supplier address | `/supplieraddresses/101` |
+
+#### Create a supplier address
+
+```http
+POST /supplieraddresses
+Content-Type: application/json
+
+{
+  "supplierId": 1,
+  "streetAddress": "Supplier Address 23",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+```
+
+#### Update a supplier address
+````http
+PUT /supplieraddresses/101
+Content-Type: application/json
+
+{
+  "supplierId": 1,
+  "streetAddress": "Updated Supplier Address 10",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+````
