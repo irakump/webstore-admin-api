@@ -171,6 +171,43 @@ Content-Type: application/json
 }
 ```
 
+### Supplier management
+
+| HTTP method | Endpoint | Description | Example           |
+|---|---|---|-------------------|
+| GET | `/suppliers` | Retrieves all suppliers | `/suppliers`      |
+| GET | `/suppliers/{id}` | Retrieves a supplier by ID | `/suppliers/1`    |
+| POST | `/suppliers` | Adds a new supplier | See example below |
+| PUT | `/suppliers/{id}` | Updates a supplier | See example below |
+| DELETE | `/suppliers/{id}` | Deletes a supplier | `/suppliers/101`  |
+
+#### Create a supplier
+
+```http
+POST /suppliers
+Content-Type: application/json
+
+{
+  "name": "Test Supplier",
+  "contactName": "Test Contact",
+  "phone": "0401234567",
+  "email": "test@supplier.com"
+}
+```
+
+#### Update a supplier
+```http
+PUT /suppliers/1
+Content-Type: application/json
+
+{
+  "name": "Updated Supplier",
+  "contactName": "Updated Contact",
+  "phone": "0407654321",
+  "email": "updated@supplier.com"
+}
+```
+
 ### SupplierAddress management
 
 | HTTP method | Endpoint | Description | Example |
