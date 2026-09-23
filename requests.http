@@ -115,6 +115,44 @@ Content-Type: application/json
 DELETE http://localhost:8081/customeraddresses/100002
 
 
+# SUPPLIERS
+
+### Get all suppliers
+GET http://localhost:8081/suppliers
+
+
+### Get supplier by id
+GET http://localhost:8081/suppliers/1
+
+
+### Create new supplier
+POST http://localhost:8081/suppliers
+Content-Type: application/json
+
+{
+  "name": "Test Supplier",
+  "contactName": "Test Contact",
+  "phone": "0401234567",
+  "email": "test@supplier.com"
+}
+
+
+### Update a supplier
+PUT http://localhost:8081/suppliers/101
+Content-Type: application/json
+
+{
+  "name": "Updated Supplier",
+  "contactName": "Updated Contact",
+  "phone": "0407654321",
+  "email": "updated@supplier.com"
+}
+
+
+### Remove supplier
+DELETE http://localhost:8081/suppliers/101
+
+
 # SUPPLIERADDRESSES
 
 ### Get supplier address
@@ -148,4 +186,5 @@ Content-Type: application/json
 }
 
 ### Remove supplier address
+# NOTE: Create new supplier and change its id to path before removing
 DELETE http://localhost:8081/supplieraddresses/101
