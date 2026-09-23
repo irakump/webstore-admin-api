@@ -113,3 +113,39 @@ Content-Type: application/json
 
 ### Remove customerAddress
 DELETE http://localhost:8081/customeraddresses/100002
+
+
+# SUPPLIERADDRESSES
+
+### Get supplier address
+GET http://localhost:8081/supplieraddresses/1
+
+### Get all addresses of a supplier
+GET http://localhost:8081/supplieraddresses/supplier/1
+
+### Create new supplier address
+POST http://localhost:8081/supplieraddresses
+Content-Type: application/json
+
+{
+  "supplierId": 1,
+  "streetAddress": "Supplier Address 23",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+
+### Update a supplier address
+PUT http://localhost:8081/supplieraddresses/101
+Content-Type: application/json
+
+{
+  "supplierId": 1,
+  "streetAddress": "Updated Supplier Address 10",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+
+### Remove supplier address
+DELETE http://localhost:8081/supplieraddresses/101
