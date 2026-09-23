@@ -31,6 +31,7 @@ Content-Type: application/json
 # Note: create new product and change its id to path before removing
 DELETE http://localhost:8081/products/1003
 
+
 # CATEGORIES
 
 ### Create new category
@@ -54,6 +55,7 @@ Content-Type: application/json
 ### Remove category
 # Note: create new category and change its id to path before removing
 DELETE http://localhost:8081/categories/11
+
 
 # CUSTOMERS
 
@@ -81,3 +83,33 @@ Content-Type: application/json
 
 ### Remove customer
 DELETE http://localhost:8081/customers/100004
+
+
+# CUSTOMERADDRESSES
+
+### Create new customerAddress
+POST http://localhost:8081/customeraddresses
+Content-Type: application/json
+
+{
+  "customerId": 100010,
+  "streetAddress": "Mannerheimintie 20",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+
+### Update customerAddress
+PUT http://localhost:8081/customeraddresses/100002
+Content-Type: application/json
+
+{
+  "customerId": 100010,
+  "streetAddress": "Updated Address 123",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+
+### Remove customerAddress
+DELETE http://localhost:8081/customeraddresses/100002
