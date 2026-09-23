@@ -1,3 +1,5 @@
+# PRODUCTS
+
 ### Create new product
 POST http://localhost:8081/products
 Content-Type: application/json
@@ -28,3 +30,54 @@ Content-Type: application/json
 ### Remove product
 # Note: create new product and change its id to path before removing
 DELETE http://localhost:8081/products/1003
+
+# CATEGORIES
+
+### Create new category
+POST http://localhost:8081/categories
+Content-Type: application/json
+
+{
+  "name": "New category",
+  "description": "Some description of this category"
+}
+
+### Update category
+PUT http://localhost:8081/categories/13
+Content-Type: application/json
+
+{
+  "name": "Updated category",
+  "description": "This description is updated"
+}
+
+### Remove category
+# Note: create new category and change its id to path before removing
+DELETE http://localhost:8081/categories/11
+
+# CUSTOMERS
+
+### Create new customer
+POST http://localhost:8081/customers
+Content-Type: application/json
+
+{
+  "firstName": "Moi",
+  "lastName": "Customer Moi",
+  "email": "test@moi.com",
+  "phone": "0401234111"
+}
+
+### Update a customer
+PUT http://localhost:8081/customers/100005
+Content-Type: application/json
+
+{
+  "firstName": "Up",
+  "lastName": "Up",
+  "email": "up@test.com",
+  "phone": "04011113up"
+}
+
+### Remove customer
+DELETE http://localhost:8081/customers/100004
