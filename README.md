@@ -80,8 +80,8 @@ POST /categories
 Content-Type: application/json
 
 {
-"name": "New category",
-"description": "A description of this category"
+  "name": "New category",
+  "description": "A description of this category"
 }
 ```
 
@@ -91,7 +91,42 @@ PUT /categories/11
 Content-Type: application/json
 
 {
-"name": "Updated category",
-"description": "This description is updated"
+  "name": "Updated category",
+  "description": "This description is updated"
+}
+```
+
+### Customer management
+| HTTP method | Endpoint                                      | Description                        | Example           |
+|---|-----------------------------------------------|------------------------------------|-------------------|
+| GET | `/customers`                                  | Retrieves all customers            | `/customers`      |
+| GET | `/customers/{id}`                             | Retrieves customer by ID           | `/customers/999`  |
+| POST | `/customers`                                  | Adds new customer                  | See example below |
+| PUT | `/customers/{id}`                             | Updates a customer                 | See example below |
+| DELETE | `/customers/{id}`                                      | Deletes a customer                         | `/customers/999`  |
+
+#### Create a customer
+```
+POST http://localhost:8081/customers
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Customer",
+  "email": "test@customer.com",
+  "phone": "0401234111"
+}
+```
+
+#### Update a customer
+```
+PUT http://localhost:8081/customers/999
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "lastName": "Customer",
+  "email": "updated@test.com",
+  "phone": "0401111311"
 }
 ```
