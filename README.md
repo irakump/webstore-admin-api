@@ -246,3 +246,45 @@ Content-Type: application/json
   "country": "Finland"
 }
 ````
+
+### Order management
+
+| HTTP method | Endpoint                               | Description                        | Example                            |
+| ----------- | -------------------------------------- | ---------------------------------- | ---------------------------------- |
+| GET         | `/orders`                              | Retrieves all orders               | `/orders`                          |
+| GET         | `/orders/{id}`                         | Retrieves an order by ID           | `/orders/2`                        |
+| GET         | `/orders/customer/{customerId}`        | Retrieves all orders of a customer | `/orders/customer/2`               |
+| GET         | `/orders/order-date/{orderDate}`       | Retrieves orders by order date     | `/orders/order-date/2025-04-21`    |
+| GET         | `/orders/delivery-date/{deliveryDate}` | Retrieves orders by delivery date  | `/orders/delivery-date/2025-04-21` |
+| GET         | `/orders/status/{status}`              | Retrieves orders by status         | `/orders/status/new`               |
+| POST        | `/orders`                              | Creates a new order                | See example below                  |
+| PUT         | `/orders/{id}`                         | Updates the status of an order     | See example below                  |
+
+#### Get orders by status
+
+The status can be `new`, `shipped` or `cancelled`.
+
+#### Create a new order
+
+Only `customerId` and `shippingAddressId` are needed when creating a new order. The order date is set automatically and the default status is `NEW`.
+
+```http
+POST /orders
+Content-Type: application/json
+
+{
+  "customerId": 100012,
+  "shippingAddressId": 1
+}
+```
+
+#### Update an order status
+
+The request body contains the new status as a JSON string. The status can be `new`, `shipped` or `cancelled`.
+
+```http
+PUT /orders/200003
+Content-Type: application/json
+
+"shipped"
+```
