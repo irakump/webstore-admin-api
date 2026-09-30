@@ -1,6 +1,6 @@
 # Webstore Admin API
 
-This API is a personal assignment part of a database solutions course. It's purpose is to provide API endpoints for webstore's admin users.
+This API is a personal assignment part of a database solutions course. Its purpose is to provide API endpoints for webstore's admin users.
 
 ## API Endpoints
 
@@ -288,3 +288,26 @@ Content-Type: application/json
 
 "shipped"
 ```
+
+### Order item management
+
+
+| HTTP method | Endpoint                | Description                           | Example           |
+| ----------- |-------------------------|---------------------------------------|-------------------|
+| GET         | `/orderitems/{orderId}` | Retrieves all order items of an order | `/orderitems/2`   |
+| POST        | `/ordersitems`          | Creates a new order item              | See example below |
+
+#### Create a new order item
+
+```http
+POST http://localhost:8081/orderitems
+Content-Type: application/json
+
+{
+  "orderId": 200003,
+  "productId": 1,
+  "quantity": 4,
+  "unitPrice": 22.54
+}
+```
+
