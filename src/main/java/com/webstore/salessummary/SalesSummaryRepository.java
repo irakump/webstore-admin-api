@@ -27,16 +27,18 @@ public interface SalesSummaryRepository extends JpaRepository<SalesSummary, Sale
      * @param end the exclusive end timestamp
      * @return the sales summaries matching the category and date range
      */
-    @Query(value = """
-            SELECT s.*
-            FROM sales_summary s
-            JOIN products p ON p.id = s.product_id
-            WHERE p.category_id = :categoryId
-              AND s.order_date >= :start
-              AND s.order_date < :end
-            ORDER BY s.order_date, s.order_id, s.product_id
-            """, nativeQuery = true)
-
+    @Query("""
+            SELECT s
+            FROM SalesSummary s
+            WHERE s.productId IN (
+                SELECT p.id
+                FROM Product p
+                WHERE p.category.id = :categoryId
+            )
+              AND s.orderDate >= :start
+              AND s.orderDate < :end
+            ORDER BY s.orderDate ASC, s.orderId ASC, s.productId ASC
+            """)
     List<SalesSummary> findByCategoryIdAndOrderDateRange(
             @Param("categoryId") Integer categoryId,
             @Param("start") LocalDateTime start,
