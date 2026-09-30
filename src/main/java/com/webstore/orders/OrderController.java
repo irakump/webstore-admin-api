@@ -97,4 +97,14 @@ public class OrderController {
         return orderService.updateOrderStatus(id, status);
     }
 
+    /**
+     * Gets the status history for an order
+     * @param id the ID of the order whose status history is retrieved
+     * @return a List of status history entries, ordered oldest first
+     */
+    @GetMapping("/{id}/status-history")
+    public List<OrderStatusHistory> getOrderStatusHistory(@PathVariable Integer id) {
+        return orderService.getOrderStatusHistory(id);
+    }
+
 }

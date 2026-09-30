@@ -257,12 +257,21 @@ Content-Type: application/json
 | GET         | `/orders/order-date/{orderDate}`       | Retrieves orders by order date     | `/orders/order-date/2025-04-21`    |
 | GET         | `/orders/delivery-date/{deliveryDate}` | Retrieves orders by delivery date  | `/orders/delivery-date/2025-04-21` |
 | GET         | `/orders/status/{status}`              | Retrieves orders by status         | `/orders/status/new`               |
+| GET         | `/orders/{id}/status-history`          | Retrieves an order's status history | `/orders/2/status-history`         |
 | POST        | `/orders`                              | Creates a new order                | See example below                  |
 | PUT         | `/orders/{id}`                         | Updates the status of an order     | See example below                  |
 
 #### Get orders by status
 
 The status can be `new`, `shipped` or `cancelled`.
+
+#### Get an order's status history
+
+Returns the order's status changes in chronological order. Each entry includes the previous status (`oldStatus`), the new status (`newStatus`) and when it changed (`changedAt`).
+
+```http
+GET /orders/2/status-history
+```
 
 #### Create a new order
 

@@ -198,6 +198,9 @@ GET http://localhost:8081/orders
 ### Get order by id
 GET http://localhost:8081/orders/200003
 
+### Get order status history
+GET http://localhost:8081/orders/200003/status-history
+
 ### Get all orders of a customer (by customerId)
 GET http://localhost:8081/orders/customer/2
 

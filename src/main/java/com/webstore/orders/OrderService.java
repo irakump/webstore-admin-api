@@ -9,10 +9,12 @@ import java.util.List;
 @Service
 public class OrderService {
     private final OrderRepository orderRepository;
-    //private final Customer
+    private final OrderStatusHistoryRepository orderStatusHistoryRepository;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository,
+                        OrderStatusHistoryRepository orderStatusHistoryRepository) {
         this.orderRepository = orderRepository;
+        this.orderStatusHistoryRepository = orderStatusHistoryRepository;
     }
 
     public List<Order> getAllOrders() {
@@ -44,6 +46,10 @@ public class OrderService {
         // Convert String to OrderStatus enum to allow lowercase status in the URL
         OrderStatus orderStatus = OrderStatus.valueOf(status.toUpperCase());
         return orderRepository.findOrdersByStatus(orderStatus);
+    }
+
+    public List<OrderStatusHistory> getOrderStatusHistory(Integer orderId) {
+        return orderStatusHistoryRepository.findByOrderIdOrderByIdAsc(orderId);
     }
 
     public Order addOrder(Order order) {
