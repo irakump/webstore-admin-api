@@ -71,7 +71,8 @@ public class SupplierAddressController {
      * @param id the ID of supplier address to remove
      */
     @DeleteMapping("/{id}")
-    public void removeSupplierAddress(@PathVariable Integer id) {
+    public ResponseEntity<Void> removeSupplierAddress(@PathVariable Integer id) {
         supplierAddressService.removeSupplierAddress(id);
+        return ResponseEntity.noContent().build();
     }
 }
