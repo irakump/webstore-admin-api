@@ -152,7 +152,7 @@ Content-Type: application/json
 ```
 
 #### Create a customer
-```
+```http
 POST http://localhost:8081/customers
 Content-Type: application/json
 
@@ -165,7 +165,7 @@ Content-Type: application/json
 ```
 
 #### Update a customer
-```
+```http
 PUT http://localhost:8081/customers/999
 Content-Type: application/json
 
@@ -318,7 +318,7 @@ Content-Type: application/json
 ```
 
 #### Update a supplier address
-````http
+```http
 PUT /supplieraddresses/101
 Content-Type: application/json
 
@@ -329,7 +329,7 @@ Content-Type: application/json
   "city": "Helsinki",
   "country": "Finland"
 }
-````
+```
 
 ### Order management
 
@@ -435,16 +435,27 @@ Content-Type: application/json
 }
 ```
 
-### Sales summary
+### Sales management
 
-| HTTP method | Endpoint                                               | Description                                    | Example                                              |
-| ----------- | ------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------- |
-| GET         | `/sales/items`                                         | Retrieves all sales summary rows               | `/sales/items`                                       |
-| GET         | `/sales/items/day/{date}`                              | Retrieves sales summary rows for a day         | `/sales/items/day/2025-04-21`                        |
-| GET         | `/sales/items/month/{year}/{month}`                    | Retrieves sales summary rows for a month       | `/sales/items/month/2025/4`                          |
-| GET         | `/sales/items/category/{categoryId}/month/{year}/{month}` | Retrieves a category's sales summary for a month | `/sales/items/category/1/month/2025/4`               |
-| GET         | `/sales/daily-summary`                                 | Retrieves daily sales summaries for all dates  | `/sales/daily-summary`                               |
-| GET         | `/sales/daily-summary/date/{date}`                     | Retrieves the daily sales summary for a date   | `/sales/daily-summary/date/2025-04-21`               |
+| HTTP method | Endpoint                                               | Description                                    | Example                                              | Response format |
+| ----------- | ------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------- | --------------- |
+| GET         | `/sales/items`                                         | Retrieves all sales summary rows               | `/sales/items`                                       | JSON array of SalesSummary objects (200 OK) |
+| GET         | `/sales/items/day/{date}`                              | Retrieves sales summary rows for a day         | `/sales/items/day/2025-04-21`                        | JSON array of SalesSummary objects (200 OK; see response example below) |
+| GET         | `/sales/items/month/{year}/{month}`                    | Retrieves sales summary rows for a month       | `/sales/items/month/2025/4`                          | JSON array of SalesSummary objects (200 OK) |
+| GET         | `/sales/items/category/{categoryId}/month/{year}/{month}` | Retrieves a category's sales summary for a month | `/sales/items/category/1/month/2025/4`               | JSON array of SalesSummary objects (200 OK) |
+| GET         | `/sales/daily-summary`                                 | Retrieves daily sales summaries for all dates  | `/sales/daily-summary`                               | JSON array of DailySalesSummary objects (200 OK) |
+| GET         | `/sales/daily-summary/date/{date}`                     | Retrieves the daily sales summary for a date   | `/sales/daily-summary/date/2025-04-21`               | JSON DailySalesSummary object (200 OK) |
+
+#### Example response: `GET /sales/daily-summary/date/2026-09-09`
+
+```json
+{
+  "orderCount": 1,
+  "saleDate": "2026-09-09",
+  "totalItems": 6,
+  "totalSales": 902.49
+}
+```
 
 The daily summary endpoints read from the `daily_sales` table. Date format is YYYY-MM-DD.
 
