@@ -232,13 +232,25 @@ Content-Type: application/json
 
 ### Supplier management
 
-| HTTP method | Endpoint | Description | Example           |
-|---|---|---|-------------------|
-| GET | `/suppliers` | Retrieves all suppliers | `/suppliers`      |
-| GET | `/suppliers/{id}` | Retrieves a supplier by ID | `/suppliers/1`    |
-| POST | `/suppliers` | Adds a new supplier | See example below |
-| PUT | `/suppliers/{id}` | Updates a supplier | See example below |
-| DELETE | `/suppliers/{id}` | Deletes a supplier | `/suppliers/101`  |
+| HTTP method | Endpoint | Description | Example | Response format |
+|---|---|---|---|---|
+| GET | `/suppliers` | Retrieves all suppliers | `/suppliers` | JSON array of Supplier objects (200 OK) |
+| GET | `/suppliers/{id}` | Retrieves a supplier by ID | `/suppliers/1` | JSON Supplier object (200 OK; see response example below) |
+| POST | `/suppliers` | Adds a new supplier | See example below | JSON Supplier object (201 Created) |
+| PUT | `/suppliers/{id}` | Updates a supplier | See example below | JSON Supplier object (200 OK) |
+| DELETE | `/suppliers/{id}` | Deletes a supplier | `/suppliers/101` | Empty response (204 No Content) |
+
+#### Example response: `GET /suppliers/1`
+
+```json
+{
+  "contactName": "Mia Manninen",
+  "email": "mia.manninen@polarelec.fi",
+  "id": 1,
+  "name": "Polar Electronics Oy",
+  "phone": "0401001000"
+}
+```
 
 #### Create a supplier
 
@@ -269,13 +281,26 @@ Content-Type: application/json
 
 ### SupplierAddress management
 
-| HTTP method | Endpoint | Description | Example |
-|---|---|---|---|
-| GET | `/supplieraddresses/{id}` | Retrieves a supplier address by ID | `/supplieraddresses/1` |
-| GET | `/supplieraddresses/supplier/{supplierId}` | Retrieves all addresses of a supplier | `/supplieraddresses/supplier/1` |
-| POST | `/supplieraddresses` | Adds a new supplier address | See example below |
-| PUT | `/supplieraddresses/{id}` | Updates a supplier address | See example below |
-| DELETE | `/supplieraddresses/{id}` | Deletes a supplier address | `/supplieraddresses/101` |
+| HTTP method | Endpoint | Description | Example | Response format |
+|---|---|---|---|---|
+| GET | `/supplieraddresses/{id}` | Retrieves a supplier address by ID | `/supplieraddresses/1` | JSON SupplierAddress object (200 OK; see response example below) |
+| GET | `/supplieraddresses/supplier/{supplierId}` | Retrieves all addresses of a supplier | `/supplieraddresses/supplier/1` | JSON array of SupplierAddress objects (200 OK) |
+| POST | `/supplieraddresses` | Adds a new supplier address | See example below | JSON SupplierAddress object (201 Created) |
+| PUT | `/supplieraddresses/{id}` | Updates a supplier address | See example below | JSON SupplierAddress object (200 OK) |
+| DELETE | `/supplieraddresses/{id}` | Deletes a supplier address | `/supplieraddresses/101` | Empty response (204 No Content) |
+
+#### Example response: `GET /supplieraddresses/1`
+
+```json
+{
+  "city": "Rovaniemi",
+  "country": "Suomi",
+  "id": 1,
+  "postalCode": "96400",
+  "streetAddress": "Kairatie 5",
+  "supplierId": 1
+}
+```
 
 #### Create a supplier address
 
