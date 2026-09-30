@@ -320,3 +320,14 @@ Content-Type: application/json
 }
 ```
 
+### Sales summary
+
+| HTTP method | Endpoint                                               | Description                                    | Example                                              |
+| ----------- | ------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------- |
+| GET         | `/sales/items`                                         | Retrieves all sales summary rows               | `/sales/items`                                       |
+| GET         | `/sales/items/day/{date}`                              | Retrieves sales summary rows for a day         | `/sales/items/day/2025-04-21`                        |
+| GET         | `/sales/items/month/{year}/{month}`                    | Retrieves sales summary rows for a month       | `/sales/items/month/2025/4`                          |
+| GET         | `/sales/items/category/{categoryId}/month/{year}/{month}` | Retrieves a category's sales summary for a month | `/sales/items/category/1/month/2025/4`               |
+
+
+

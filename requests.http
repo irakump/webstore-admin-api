@@ -252,3 +252,19 @@ Content-Type: application/json
   "quantity": 4,
   "unitPrice": 60.49
 }
+
+
+###
+# SALES SUMMARY
+
+### Get all sales summary items
+GET http://localhost:8081/sales/items
+
+### Get sales summary items by day
+GET http://localhost:8081/sales/items/day/2026-09-30
+
+### Get sales summary items by month
+GET http://localhost:8081/sales/items/month/2026/9
+
+### Get sales summary items by category and month
+GET http://localhost:8081/sales/items/category/1/month/2025/4
