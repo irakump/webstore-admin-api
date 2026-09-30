@@ -6,16 +6,40 @@ This API is a personal assignment part of a database solutions course. Its purpo
 
 ### Product management
 
-| HTTP method | Endpoint | Description | Example |
-|---|---|---|---|
-| GET | `/products` | Retrieves all products | `/products` |
-| GET | `/products/{id}` | Retrieves a product by ID | `/products/5` |
-| GET | `/products/category/{categoryId}` | Retrieves products in a category | `/products/category/2` |
-| GET | `/products/supplier/{supplierId}` | Retrieves products from a supplier | `/products/supplier/3` |
-| GET | `/products?stockQuantity={quantity}&operator={operator}` | Filters products by stock quantity | `/products?stockQuantity=21&operator=lt` |
-| POST | `/products` | Adds a new product | See example below |
-| PUT | `/products/{id}` | Updates a product | See example below |
-| DELETE | `/products/{id}` | Deletes a product | `/products/5` |
+| HTTP method | Endpoint | Description | Example | Response format |
+|---|---|---|---|---|
+| GET | `/products` | Retrieves all products | `/products` | JSON array of Product objects (200 OK) |
+| GET | `/products/{id}` | Retrieves a product by ID | `/products/5` | JSON Product object (200 OK; see response example below) |
+| GET | `/products/category/{categoryId}` | Retrieves products in a category | `/products/category/2` | JSON array of Product objects (200 OK) |
+| GET | `/products/supplier/{supplierId}` | Retrieves products from a supplier | `/products/supplier/3` | JSON array of Product objects (200 OK) |
+| GET | `/products?stockQuantity={quantity}&operator={operator}` | Filters products by stock quantity | `/products?stockQuantity=21&operator=lt` | JSON array of Product objects (200 OK) |
+| POST | `/products` | Adds a new product | See example below | JSON Product object (201 Created) |
+| PUT | `/products/{id}` | Updates a product | See example below | JSON Product object (200 OK) |
+| DELETE | `/products/{id}` | Deletes a product | `/products/5` | Empty response (204 No Content) |
+
+#### Example response: `GET /products/5`
+
+```json
+{
+  "category": {
+    "description": "Urheiluvälineet, pelit ja vapaa-ajan tuotteet",
+    "id": 10,
+    "name": "Urheilu & vapaa-aika"
+  },
+  "description": "Budget land city easy much do reality east sell fund.",
+  "id": 5,
+  "name": "Lite Bug 867",
+  "price": 709.1,
+  "stockQuantity": 421,
+  "supplier": {
+    "contactName": "Karin Andersson",
+    "email": "karin.andersson@borealis.se",
+    "id": 33,
+    "name": "Borealis AB",
+    "phone": "0406587432"
+  }
+}
+```
 
 #### Filtering by stock quantity
 
