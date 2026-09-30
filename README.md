@@ -328,6 +328,10 @@ Content-Type: application/json
 | GET         | `/sales/items/day/{date}`                              | Retrieves sales summary rows for a day         | `/sales/items/day/2025-04-21`                        |
 | GET         | `/sales/items/month/{year}/{month}`                    | Retrieves sales summary rows for a month       | `/sales/items/month/2025/4`                          |
 | GET         | `/sales/items/category/{categoryId}/month/{year}/{month}` | Retrieves a category's sales summary for a month | `/sales/items/category/1/month/2025/4`               |
+| GET         | `/sales/daily-summary`                                 | Retrieves daily sales summaries for all dates  | `/sales/daily-summary`                               |
+| GET         | `/sales/daily-summary/date/{date}`                     | Retrieves the daily sales summary for a date   | `/sales/daily-summary/date/2025-04-21`               |
+
+The daily summary endpoints read from the `daily_sales` table. Date format is YYYY-MM-DD.
 
 
 

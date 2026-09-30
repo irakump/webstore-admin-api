@@ -268,3 +268,9 @@ GET http://localhost:8081/sales/items/month/2026/9
 
 ### Get sales summary items by category and month
 GET http://localhost:8081/sales/items/category/1/month/2025/4
+
+### Get daily sales summaries for all dates
+GET http://localhost:8081/sales/daily-summary
+
+### Get daily sales summary by date
+GET http://localhost:8081/sales/daily-summary/date/2026-09-30
