@@ -90,13 +90,23 @@ Content-Type: application/json
 ```
 
 ### Category management
-| HTTP method | Endpoint                                       | Description                        | Example           |
-|---|------------------------------------------------|------------------------------------|-------------------|
-| GET | `/categories`                                  | Retrieves all categories           | `/categories`     |
-| GET | `/categories/{id}`                             | Retrieves a category by ID         | `/categories/3`   |
-| POST | `/categories`                                  | Adds a new category                | See example below |
-| PUT | `/categories/{id}`                             | Updates a category                 | See example below |
-| DELETE | `/categories/{id}`                                       | Deletes a category                         | `/categories/11`  |
+| HTTP method | Endpoint | Description | Example | Response format |
+|---|---|---|---|---|
+| GET | `/categories` | Retrieves all categories | `/categories` | JSON array of Category objects (200 OK) |
+| GET | `/categories/{id}` | Retrieves a category by ID | `/categories/3` | JSON Category object (200 OK; see example response below) |
+| POST | `/categories` | Adds a new category | See example below | JSON Category object (201 Created) |
+| PUT | `/categories/{id}` | Updates a category | See example below | JSON Category object (200 OK) |
+| DELETE | `/categories/{id}` | Deletes a category | `/categories/11` | Empty response (204 No Content) |
+
+#### Example response: `GET /categories/3`
+
+```json
+{
+  "description": "Vaatteet ja asusteet aikuisille ja lapsille",
+  "id": 3,
+  "name": "Vaatteet"
+}
+```
 
 #### Create a category
 ```http
