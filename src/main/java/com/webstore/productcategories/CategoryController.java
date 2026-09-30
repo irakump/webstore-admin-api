@@ -67,7 +67,8 @@ public class CategoryController {
      * @param id the ID of category to be removed
      */
     @DeleteMapping("/{id}")
-    public void removeCategory(@PathVariable Integer id) {
+    public ResponseEntity<Void> removeCategory(@PathVariable Integer id) {
         categoryService.removeCategory(id);
+        return ResponseEntity.noContent().build();
     }
 }
