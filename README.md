@@ -333,17 +333,30 @@ Content-Type: application/json
 
 ### Order management
 
-| HTTP method | Endpoint                               | Description                        | Example                            |
-| ----------- | -------------------------------------- | ---------------------------------- | ---------------------------------- |
-| GET         | `/orders`                              | Retrieves all orders               | `/orders`                          |
-| GET         | `/orders/{id}`                         | Retrieves an order by ID           | `/orders/2`                        |
-| GET         | `/orders/customer/{customerId}`        | Retrieves all orders of a customer | `/orders/customer/2`               |
-| GET         | `/orders/order-date/{orderDate}`       | Retrieves orders by order date     | `/orders/order-date/2025-04-21`    |
-| GET         | `/orders/delivery-date/{deliveryDate}` | Retrieves orders by delivery date  | `/orders/delivery-date/2025-04-21` |
-| GET         | `/orders/status/{status}`              | Retrieves orders by status         | `/orders/status/new`               |
-| GET         | `/orders/{id}/status-history`          | Retrieves an order's status history | `/orders/2/status-history`         |
-| POST        | `/orders`                              | Creates a new order                | See example below                  |
-| PUT         | `/orders/{id}`                         | Updates the status of an order     | See example below                  |
+| HTTP method | Endpoint                               | Description                           | Example                            | Response format |
+| ----------- | -------------------------------------- | ------------------------------------- | ---------------------------------- | --------------- |
+| GET         | `/orders`                              | Retrieves all orders                  | `/orders`                          | JSON array of Order objects (200 OK) |
+| GET         | `/orders/{id}`                         | Retrieves an order by ID              | `/orders/2`                        | JSON Order object (200 OK; see response example below) |
+| GET         | `/orders/customer/{customerId}`        | Retrieves all orders of a customer    | `/orders/customer/2`               | JSON array of Order objects (200 OK) |
+| GET         | `/orders/order-date/{orderDate}`       | Retrieves orders by order date        | `/orders/order-date/2025-04-21`    | JSON array of Order objects (200 OK) |
+| GET         | `/orders/delivery-date/{deliveryDate}` | Retrieves orders by delivery date     | `/orders/delivery-date/2025-04-21` | JSON array of Order objects (200 OK) |
+| GET         | `/orders/status/{status}`              | Retrieves orders by status            | `/orders/status/new`               | JSON array of Order objects (200 OK) |
+| GET         | `/orders/{id}/status-history`          | Retrieves an order's status history   | `/orders/2/status-history`         | JSON array of OrderStatusHistory objects (200 OK) |
+| POST        | `/orders`                              | Creates a new order                   | See example below                  | JSON Order object (201 Created) |
+| PUT         | `/orders/{id}`                         | Updates the status of an order        | See example below                  | JSON Order object (200 OK) |
+
+#### Example response: `GET /orders/2`
+
+```json
+{
+  "customerId": 100012,
+  "deliveryDate": null,
+  "id": 200002,
+  "orderDate": "2026-09-24T12:36:32",
+  "shippingAddressId": 1,
+  "status": "CANCELLED"
+}
+```
 
 #### Get orders by status
 
@@ -384,11 +397,29 @@ Content-Type: application/json
 
 ### Order item management
 
+| HTTP method | Endpoint                          | Description                          | Example            | Response format |
+| ----------- | --------------------------------- | ------------------------------------ | ------------------ | --------------- |
+| GET         | `/orderitems/{orderId}`           | Retrieves all order items of an order | `/orderitems/2`    | JSON array of OrderItem objects (200 OK; see response example below) |
+| POST        | `/orderitems`                     | Creates a new order item             | See example below  | JSON OrderItem object (201 Created) |
 
-| HTTP method | Endpoint               | Description                           | Example           |
-| ----------- |------------------------|---------------------------------------|-------------------|
-| GET         | `/orderitems/{orderId}` | Retrieves all order items of an order | `/orderitems/2`   |
-| POST        | `/orderitems`          | Creates a new order item              | See example below |
+#### Example response: `GET /orderitems/2`
+
+```json
+[
+    {
+    "orderId": 2,
+    "productId": 199,
+    "quantity": 5,
+    "unitPrice": 127.84
+  },
+  {
+    "orderId": 2,
+    "productId": 339,
+    "quantity": 1,
+    "unitPrice": 971.83
+  }
+]
+```
 
 #### Create a new order item
 
