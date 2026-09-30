@@ -301,10 +301,10 @@ Content-Type: application/json
 ### Order item management
 
 
-| HTTP method | Endpoint                | Description                           | Example           |
-| ----------- |-------------------------|---------------------------------------|-------------------|
+| HTTP method | Endpoint               | Description                           | Example           |
+| ----------- |------------------------|---------------------------------------|-------------------|
 | GET         | `/orderitems/{orderId}` | Retrieves all order items of an order | `/orderitems/2`   |
-| POST        | `/ordersitems`          | Creates a new order item              | See example below |
+| POST        | `/orderitems`          | Creates a new order item              | See example below |
 
 #### Create a new order item
 
