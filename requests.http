@@ -231,3 +231,21 @@ PUT http://localhost:8081/orders/200003
 Content-Type: application/json
 
 "shipped"
+
+
+###
+# ORDERITEMS
+
+### Get OrderItems of an order
+GET http://localhost:8081/orderitems/200003
+
+### Create new order item
+POST http://localhost:8081/orderitems
+Content-Type: application/json
+
+{
+  "orderId": 200003,
+  "productId": 2,
+  "quantity": 9,
+  "unitPrice": 555.54
+}
