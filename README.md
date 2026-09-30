@@ -131,13 +131,25 @@ Content-Type: application/json
 ```
 
 ### Customer management
-| HTTP method | Endpoint                                      | Description                        | Example           |
-|---|-----------------------------------------------|------------------------------------|-------------------|
-| GET | `/customers`                                  | Retrieves all customers            | `/customers`      |
-| GET | `/customers/{id}`                             | Retrieves customer by ID           | `/customers/999`  |
-| POST | `/customers`                                  | Adds new customer                  | See example below |
-| PUT | `/customers/{id}`                             | Updates a customer                 | See example below |
-| DELETE | `/customers/{id}`                                      | Deletes a customer                         | `/customers/999`  |
+| HTTP method | Endpoint | Description | Example | Response format |
+|---|---|---|---|---|
+| GET | `/customers` | Retrieves all customers | `/customers` | JSON array of Customer objects (200 OK) |
+| GET | `/customers/{id}` | Retrieves customer by ID | `/customers/999` | JSON Customer object (200 OK; see response example below) |
+| POST | `/customers` | Adds new customer | See example below | JSON Customer object (201 Created) |
+| PUT | `/customers/{id}` | Updates a customer | See example below | JSON Customer object (200 OK) |
+| DELETE | `/customers/{id}` | Deletes a customer | `/customers/999` | Empty response (204 No Content) |
+
+#### Example response: `GET /customers/999`
+
+```json
+{
+  "email": "samantha23999@example.org",
+  "firstName": "John",
+  "id": 999,
+  "lastName": "Jensen",
+  "phone": "284-440-2160"
+}
+```
 
 #### Create a customer
 ```
@@ -167,13 +179,26 @@ Content-Type: application/json
 
 ### CustomerAddress management
 
-| HTTP method | Endpoint                                   | Description                           | Example                         |
-| ----------- | ------------------------------------------ | ------------------------------------- |---------------------------------|
-| GET         | `/customeraddresses/{id}`                  | Retrieves a customer address by ID    | `/customeraddresses/100002`     |
-| GET         | `/customeraddresses/customer/{customerId}` | Retrieves all addresses of a customer | `/customeraddresses/customer/8` |
-| POST        | `/customeraddresses`                       | Adds a new customer address           | See example below               |
-| PUT         | `/customeraddresses/{id}`                  | Updates a customer address            | See example below               |
-| DELETE      | `/customeraddresses/{id}`                  | Deletes a customer address            | `/customeraddresses/100002`     |
+| HTTP method | Endpoint | Description | Example | Response format |
+| ----------- | -------- | ----------- | ------- | --------------- |
+| GET | `/customeraddresses/{id}` | Retrieves a customer address by ID | `/customeraddresses/100002` | JSON CustomerAddress object (200 OK; see response example below) |
+| GET | `/customeraddresses/customer/{customerId}` | Retrieves all addresses of a customer | `/customeraddresses/customer/8` | JSON array of CustomerAddress objects (200 OK) |
+| POST | `/customeraddresses` | Adds a new customer address | See example below | JSON CustomerAddress object (201 Created) |
+| PUT | `/customeraddresses/{id}` | Updates a customer address | See example below | JSON CustomerAddress object (200 OK) |
+| DELETE | `/customeraddresses/{id}` | Deletes a customer address | `/customeraddresses/100002` | Empty response (204 No Content) |
+
+#### Example response: `GET /customeraddresses/100002`
+
+```json
+{
+  "city": "Helsinki",
+  "country": "Finland",
+  "customerId": 100010,
+  "id": 100002,
+  "postalCode": "00100",
+  "streetAddress": "Mannerheimintie 20"
+}
+```
 
 #### Create a customer address
 
