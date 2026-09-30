@@ -1,5 +1,6 @@
 package com.webstore.orders;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -83,7 +84,7 @@ public class OrderController {
     @PostMapping("")
     public ResponseEntity<Order> addOrder(@RequestBody Order order) {
         Order createdOrder = orderService.addOrder(order);
-        return ResponseEntity.ok(createdOrder);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdOrder);
     }
 
     /**
