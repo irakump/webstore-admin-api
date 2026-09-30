@@ -62,8 +62,9 @@ public class CustomerController {
      * @param id the ID of a customer to remove
      */
     @DeleteMapping("/{id}")
-    public void removeCustomer(@PathVariable Integer id) {
+    public ResponseEntity<Void> removeCustomer(@PathVariable Integer id) {
         customerService.removeCustomer(id);
+        return ResponseEntity.noContent().build();
     }
 
 }

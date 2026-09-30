@@ -39,7 +39,7 @@ public class CustomerAddressController {
     /**
      * Creates new customer
      * @param address the CustomerAddress entity with parameters customerId, streetAddress, postalCode, city and country
-     * @return
+     * @return created CustomerAddress
      */
     @PostMapping("")
     public ResponseEntity<CustomerAddress> addCustomerAddress(@RequestBody CustomerAddress address) {
@@ -63,7 +63,8 @@ public class CustomerAddressController {
      * @param id the ID of a customer to remove
      */
     @DeleteMapping("/{id}")
-    public void removeCustomerAddress(@PathVariable Integer id) {
+    public ResponseEntity<Void> removeCustomerAddress(@PathVariable Integer id) {
         customerAddressService.removeCustomerAddress(id);
+        return ResponseEntity.noContent().build();
     }
 }
