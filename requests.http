@@ -196,7 +196,7 @@ DELETE http://localhost:8081/supplieraddresses/101
 GET http://localhost:8081/orders
 
 ### Get order by id
-GET http://localhost:8081/orders/2
+GET http://localhost:8081/orders/200003
 
 ### Get all orders of a customer (by customerId)
 GET http://localhost:8081/orders/customer/2
@@ -230,22 +230,22 @@ Content-Type: application/json
 PUT http://localhost:8081/orders/200003
 Content-Type: application/json
 
-"shipped"
+"cancelled"
 
 
 ###
 # ORDERITEMS
 
 ### Get OrderItems of an order
-GET http://localhost:8081/orderitems/200003
+GET http://localhost:8081/orderitems/200004
 
 ### Create new order item
 POST http://localhost:8081/orderitems
 Content-Type: application/json
 
 {
-  "orderId": 200003,
-  "productId": 2,
-  "quantity": 9,
-  "unitPrice": 555.54
+  "orderId": 200005,
+  "productId": 10,
+  "quantity": 4,
+  "unitPrice": 60.49
 }
