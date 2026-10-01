@@ -69,7 +69,15 @@ The `sales_summary` view was created from four tables: `orders`, `orderitems`, `
 
 #### Temporal feature
 
-As a temporal feature, system versioning was enabled on the `products` table to keep track of product price history. The API does not include an endpoint to check the price history, but it can be viewed manually from the database with the `FOR SYSTEM_TIME ALL` command.
+As a temporal feature, system versioning was enabled on the `products` table to keep track of historical versions of product data, for example price changes. The API does not include an endpoint to check the historical versions, but they can be viewed manually from the database with the `FOR SYSTEM_TIME ALL` command. For example:  
+
+```sql
+SELECT id, name, price, row_start, row_end
+FROM products
+FOR SYSTEM_TIME ALL;
+```
+The `row_start` and `row_end` values show the period during which each version of the product record was valid.
+
 
 ## Security
 
