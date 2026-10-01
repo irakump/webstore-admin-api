@@ -12,6 +12,7 @@ The API was developed individually for a database solutions course. The database
     - [Indexes](#indexes)
     - [Trigger](#trigger)
     - [View](#view)
+- [Security](#security)
 - [API Endpoints](#api-endpoints)
   - [Customer management](#customer-management)
   - [CustomerAddress management](#customeraddress-management)
@@ -65,6 +66,9 @@ The project includes one trigger for logging order status changes. An additional
 
 The `sales_summary` view was created from four tables: `orders`, `orderitems`, `products` and `productcategories`. The purpose of the view is to combine sales data from these tables, and to simplify queries. The view is used in `/sales/items` endpoints. More details can be found from [Sales management section](#sales-management).  
 
+## Security
+
+The API currently connects to the database using an admin account with CRUD privileges, configured through the `.env` file. A separate read-only account for `sales_summary`, `products` and `productcategories` tables exists but is not currently used by the API. The API endpoints are not protected by authentication or authorization. As a future improvement, authentication and authorization could be added to secure the API routes and control access based on user permissions.
 
 ## API Endpoints
 
