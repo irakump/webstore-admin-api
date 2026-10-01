@@ -6,7 +6,6 @@ The API was developed individually for a database solutions course. The database
 
 ## Table of contents
 - [Database](#database)
-  - [Database Structure](#database-structure)
   - [Implemented Database Features](#implemented-database-features)
     - [Event](#event)
     - [Indexes](#indexes)
@@ -528,16 +527,16 @@ Content-Type: application/json
 | GET         | `/sales/items/month/{year}/{month}`                    | Retrieves sales summary rows for a month       | `/sales/items/month/2025/4`                          | JSON array of SalesSummary objects (200 OK) |
 | GET         | `/sales/items/category/{categoryId}/month/{year}/{month}` | Retrieves a category's sales summary for a month | `/sales/items/category/1/month/2025/4`               | JSON array of SalesSummary objects (200 OK) |
 | GET         | `/sales/daily-summary`                                 | Retrieves daily sales summaries for all dates  | `/sales/daily-summary`                               | JSON array of DailySalesSummary objects (200 OK) |
-| GET         | `/sales/daily-summary/date/{date}`                     | Retrieves the daily sales summary for a date   | `/sales/daily-summary/date/2025-04-21`               | JSON DailySalesSummary object (200 OK) |
+| GET         | `/sales/daily-summary/date/{date}`                     | Retrieves the daily sales summary for a date   | `/sales/daily-summary/date/2026-09-30`               | JSON DailySalesSummary object (200 OK) |
 
-#### Example response: `GET /sales/daily-summary/date/2026-09-09`
+#### Example response: `GET /sales/daily-summary/date/2026-09-30`
 
 ```json
 {
-  "orderCount": 1,
-  "saleDate": "2026-09-09",
-  "totalItems": 6,
-  "totalSales": 902.49
+  "orderCount": 3,
+  "saleDate": "2026-09-30",
+  "totalItems": 25,
+  "totalSales": 5566.87
 }
 ```
 
