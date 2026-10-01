@@ -2,12 +2,16 @@
 
 This project includes a REST API for managing a webstore, and it is designed for administrative purposes. The API uses a relational database and provides CRUD operations for the main resources, such as customers, products, suppliers and orders.  
 
-The API was developed individually for a database solutions course. The database schema was provided as part of the course, and it has been extended with additional features, including an event, an index, a view, a trigger, and tables for order status history and daily sales tracking.
+The API was developed individually for a database solutions course. The database schema was provided as part of the course, and it has been extended with additional features, including an event, indexes, a view, a trigger, and tables for order status history and daily sales tracking.
 
 ## Table of contents
 - [Database](#database)
   - [Database Structure](#database-structure)
   - [Implemented Database Features](#implemented-database-features)
+    - [Event](#event)
+    - [Indexes](#indexes)
+    - [Trigger](#trigger)
+    - [View](#view)
 - [API Endpoints](#api-endpoints)
   - [Customer management](#customer-management)
   - [CustomerAddress management](#customeraddress-management)
@@ -43,9 +47,18 @@ tables:
 
 The database also contains the `sales_summary` view.
 
-### Database Structure
-
 ### Implemented Database Features
+
+#### Event
+
+#### Indexes
+
+Indexes were created to speed up database read operations. Indexes were created on the following columns: `products.stock_quantity`, `orders.status` and `products.name`. Their effect was tested using EXPLAIN SELECT. The `orders.status` index is used by the `/orders/status/{status}` endpoint, but MariaDB does not use the index for the tested query.
+
+#### Trigger
+
+#### View
+
 
 ## API Endpoints
 
