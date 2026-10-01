@@ -59,6 +59,8 @@ Indexes were created to speed up database read operations. Indexes were created 
 
 #### View
 
+The `sales_summary` view was created from four tables: `orders`, `orderitems`, `products` and `productcategories`. The purpose of the view is to combine sales data from these tables, and to simplify queries. The view is used in `/sales/items` endpoints. More details can be found from [Sales management section](#sales-management).  
+
 
 ## API Endpoints
 
@@ -517,5 +519,5 @@ Content-Type: application/json
 }
 ```
 
-The daily summary endpoints read from the `daily_sales` table. Date format is YYYY-MM-DD.
+The `sales/items` endpoints read from the `sales_summary` view, and the `sales/daily-summary` endpoints read from the `daily_sales` table. Date format is YYYY-MM-DD.
 
