@@ -51,6 +51,8 @@ The database also contains the `sales_summary` view.
 
 #### Event
 
+A scheduled event logs the previous day's sales to the `daily_sales` table every day at 00:00. The table stores the date in `sale_date`, the number of orders in `order_count`, the number of items sold in `total_items`, and the total sales amount in `total_sales`. The saved sales summaries can be retrieved using `GET /sales/daily-summary` or `GET /sales/daily-summary/date/{date}`. The MariaDB event scheduler is configured to remain enabled so the event runs automatically.
+
 #### Indexes
 
 Indexes were created to speed up database read operations. Indexes were created on the following columns: `products.stock_quantity`, `orders.status` and `products.name`. Their effect was tested using EXPLAIN SELECT. The `orders.status` index is used by the `/orders/status/{status}` endpoint, but MariaDB does not use the index for the tested query.
