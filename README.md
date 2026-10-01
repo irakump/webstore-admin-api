@@ -12,6 +12,7 @@ The API was developed individually for a database solutions course. The database
     - [Indexes](#indexes)
     - [Trigger](#trigger)
     - [View](#view)
+    - [Temporal Feature](#temporal-feature)
 - [Security](#security)
 - [API Endpoints](#api-endpoints)
   - [Customer management](#customer-management)
@@ -65,6 +66,10 @@ The project includes one trigger for logging order status changes. An additional
 #### View
 
 The `sales_summary` view was created from four tables: `orders`, `orderitems`, `products` and `productcategories`. The purpose of the view is to combine sales data from these tables, and to simplify queries. The view is used in `/sales/items` endpoints. More details can be found from [Sales management section](#sales-management).  
+
+#### Temporal feature
+
+As a temporal feature, system versioning was enabled on the `products` table to keep track of product price history. The API does not include an endpoint to check the price history, but it can be viewed manually from the database with the `FOR SYSTEM_TIME ALL` command.
 
 ## Security
 
