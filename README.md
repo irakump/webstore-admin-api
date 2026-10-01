@@ -1,8 +1,155 @@
 # Webstore Admin API
 
-This API is a personal assignment part of a database solutions course. Its purpose is to provide API endpoints for webstore's admin users.
+This project includes a REST API for managing a webstore, and it is designed for administrative purposes. The API uses a relational database and provides CRUD operations for the main resources, such as customers, products, suppliers and orders.  
+
+The API was developed individually for a database solutions course. The database schema was provided as part of the course, and it has been extended with additional features, including an event, an index, a view, a trigger, and tables for order status history and daily sales tracking.
+
+## Table of contents
+- [Database](#database)
+  - [Database Structure](#database-structure)
+  - [Implemented Database Features](#implemented-database-features)
+- [API Endpoints](#api-endpoints)
+  - [Customer management](#customer-management)
+  - [CustomerAddress management](#customeraddress-management)
+  - [Product management](#product-management)
+  - [Category management](#category-management)
+  - [Supplier management](#supplier-management)
+  - [SupplierAddress management](#supplieraddress-management)
+  - [Order management](#order-management)
+  - [Order item management](#order-item-management)
+  - [Sales management](#sales-management)
+
+
+## Database
+
+The API uses a relational database consisting of the following main tables:
+
+- `customers`
+- `customeraddresses`
+- `products`
+- `productcategories`
+- `suppliers`
+- `supplieraddresses`
+- `orders`
+- `orderitems`
+
+The database also contains the `contacts` table, which was part of the original database. The table is outside of the scope of this project and therefore is not used by the API.  
+
+The database was extended during the project with the following additional
+tables:
+
+- `order_status_history`
+- `daily_sales`
+
+The database also contains the `sales_summary` view.
+
+### Database Structure
+
+### Implemented Database Features
 
 ## API Endpoints
+
+The project includes API endpoints for the following database tables: customeraddresses, customers, daily_sales, order_status_history, orderitems, orders, productcategories, products, sales_summary, supplieraddresses, and suppliers. The table `contacts` is intentionally excluded to keep the scope focused. Note that `sales_summary` is a view, while `daily_sales` and `order_status_history` are additional tables created for daily sales logging and order status change tracking.
+
+### Customer management
+| HTTP method | Endpoint | Description | Example | Response format |
+|---|---|---|---|---|
+| GET | `/customers` | Retrieves all customers | `/customers` | JSON array of Customer objects (200 OK) |
+| GET | `/customers/{id}` | Retrieves customer by ID | `/customers/999` | JSON Customer object (200 OK; see response example below) |
+| POST | `/customers` | Adds new customer | See example below | JSON Customer object (201 Created) |
+| PUT | `/customers/{id}` | Updates a customer | See example below | JSON Customer object (200 OK) |
+| DELETE | `/customers/{id}` | Deletes a customer | `/customers/999` | Empty response (204 No Content) |
+
+#### Example response: `GET /customers/999`
+
+```json
+{
+  "email": "samantha23999@example.org",
+  "firstName": "John",
+  "id": 999,
+  "lastName": "Jensen",
+  "phone": "284-440-2160"
+}
+```
+
+#### Create a customer
+```http
+POST http://localhost:8081/customers
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Customer",
+  "email": "test@customer.com",
+  "phone": "0401234111"
+}
+```
+
+#### Update a customer
+```http
+PUT http://localhost:8081/customers/999
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "lastName": "Customer",
+  "email": "updated@test.com",
+  "phone": "0401111311"
+}
+```
+
+### CustomerAddress management
+
+| HTTP method | Endpoint | Description | Example | Response format |
+| ----------- | -------- | ----------- | ------- | --------------- |
+| GET | `/customeraddresses/{id}` | Retrieves a customer address by ID | `/customeraddresses/100002` | JSON CustomerAddress object (200 OK; see response example below) |
+| GET | `/customeraddresses/customer/{customerId}` | Retrieves all addresses of a customer | `/customeraddresses/customer/8` | JSON array of CustomerAddress objects (200 OK) |
+| POST | `/customeraddresses` | Adds a new customer address | See example below | JSON CustomerAddress object (201 Created) |
+| PUT | `/customeraddresses/{id}` | Updates a customer address | See example below | JSON CustomerAddress object (200 OK) |
+| DELETE | `/customeraddresses/{id}` | Deletes a customer address | `/customeraddresses/100002` | Empty response (204 No Content) |
+
+#### Example response: `GET /customeraddresses/100002`
+
+```json
+{
+  "city": "Helsinki",
+  "country": "Finland",
+  "customerId": 100010,
+  "id": 100002,
+  "postalCode": "00100",
+  "streetAddress": "Mannerheimintie 20"
+}
+```
+
+#### Create a customer address
+
+```http
+POST /customeraddresses
+Content-Type: application/json
+
+{
+  "customerId": 11,
+  "streetAddress": "Mannerheimintie 20",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+```
+
+#### Update a customer address
+
+```http
+PUT /customeraddresses/100002
+Content-Type: application/json
+
+{
+  "customerId": 11,
+  "streetAddress": "Updated Address 123",
+  "postalCode": "00100",
+  "city": "Helsinki",
+  "country": "Finland"
+}
+```
 
 ### Product management
 
@@ -127,106 +274,6 @@ Content-Type: application/json
 {
   "name": "Updated category",
   "description": "This description is updated"
-}
-```
-
-### Customer management
-| HTTP method | Endpoint | Description | Example | Response format |
-|---|---|---|---|---|
-| GET | `/customers` | Retrieves all customers | `/customers` | JSON array of Customer objects (200 OK) |
-| GET | `/customers/{id}` | Retrieves customer by ID | `/customers/999` | JSON Customer object (200 OK; see response example below) |
-| POST | `/customers` | Adds new customer | See example below | JSON Customer object (201 Created) |
-| PUT | `/customers/{id}` | Updates a customer | See example below | JSON Customer object (200 OK) |
-| DELETE | `/customers/{id}` | Deletes a customer | `/customers/999` | Empty response (204 No Content) |
-
-#### Example response: `GET /customers/999`
-
-```json
-{
-  "email": "samantha23999@example.org",
-  "firstName": "John",
-  "id": 999,
-  "lastName": "Jensen",
-  "phone": "284-440-2160"
-}
-```
-
-#### Create a customer
-```http
-POST http://localhost:8081/customers
-Content-Type: application/json
-
-{
-  "firstName": "Test",
-  "lastName": "Customer",
-  "email": "test@customer.com",
-  "phone": "0401234111"
-}
-```
-
-#### Update a customer
-```http
-PUT http://localhost:8081/customers/999
-Content-Type: application/json
-
-{
-  "firstName": "Updated",
-  "lastName": "Customer",
-  "email": "updated@test.com",
-  "phone": "0401111311"
-}
-```
-
-### CustomerAddress management
-
-| HTTP method | Endpoint | Description | Example | Response format |
-| ----------- | -------- | ----------- | ------- | --------------- |
-| GET | `/customeraddresses/{id}` | Retrieves a customer address by ID | `/customeraddresses/100002` | JSON CustomerAddress object (200 OK; see response example below) |
-| GET | `/customeraddresses/customer/{customerId}` | Retrieves all addresses of a customer | `/customeraddresses/customer/8` | JSON array of CustomerAddress objects (200 OK) |
-| POST | `/customeraddresses` | Adds a new customer address | See example below | JSON CustomerAddress object (201 Created) |
-| PUT | `/customeraddresses/{id}` | Updates a customer address | See example below | JSON CustomerAddress object (200 OK) |
-| DELETE | `/customeraddresses/{id}` | Deletes a customer address | `/customeraddresses/100002` | Empty response (204 No Content) |
-
-#### Example response: `GET /customeraddresses/100002`
-
-```json
-{
-  "city": "Helsinki",
-  "country": "Finland",
-  "customerId": 100010,
-  "id": 100002,
-  "postalCode": "00100",
-  "streetAddress": "Mannerheimintie 20"
-}
-```
-
-#### Create a customer address
-
-```http
-POST /customeraddresses
-Content-Type: application/json
-
-{
-  "customerId": 11,
-  "streetAddress": "Mannerheimintie 20",
-  "postalCode": "00100",
-  "city": "Helsinki",
-  "country": "Finland"
-}
-```
-
-#### Update a customer address
-
-```http
-PUT /customeraddresses/100002
-Content-Type: application/json
-
-{
-  "customerId": 11,
-  "streetAddress": "Updated Address 123",
-  "postalCode": "00100",
-  "city": "Helsinki",
-  "country": "Finland"
 }
 ```
 
@@ -458,6 +505,4 @@ Content-Type: application/json
 ```
 
 The daily summary endpoints read from the `daily_sales` table. Date format is YYYY-MM-DD.
-
-
 
