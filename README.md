@@ -1,8 +1,8 @@
 # Webstore Admin API
 
-This project includes a REST API for managing a webstore, and it is designed for administrative purposes. The API uses a relational database and provides CRUD operations for the main resources, such as customers, products, suppliers and orders.  
+This project is a REST API for managing a webstore, and it is designed for administrative purposes. The API uses a relational database and provides CRUD operations for the main resources, such as customers, products, suppliers and orders.  
 
-The API was developed individually for a database solutions course. The database schema was provided as part of the course, and it has been extended with additional features, including an event, indexes, a view, a trigger, and tables for order status history and daily sales tracking.
+The API was developed individually for a database solutions course. The database schema was provided as part of the course, and it has been extended with additional database features, including an event, indexes, a trigger, a view, a temporal feature and tables for order status history and daily sales tracking.
 
 ## Table of contents
 - [Database](#database)
