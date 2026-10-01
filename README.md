@@ -57,6 +57,8 @@ Indexes were created to speed up database read operations. Indexes were created 
 
 #### Trigger
 
+The project includes one trigger for logging order status changes. An additional table, `order_status_history`, was created for this purpose. After each status change, the trigger logs the change. The table includes the columns `id`, `order_id`, `old_status`, `new_status` and `changed_at`, which saves the timestamp of the chance. The saved changes can be viewed using `GET /orders/{id}/status-history`.
+
 #### View
 
 The `sales_summary` view was created from four tables: `orders`, `orderitems`, `products` and `productcategories`. The purpose of the view is to combine sales data from these tables, and to simplify queries. The view is used in `/sales/items` endpoints. More details can be found from [Sales management section](#sales-management).  
