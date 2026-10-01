@@ -24,6 +24,7 @@ The API was developed individually for a database solutions course. The database
   - [Order management](#order-management)
   - [Order item management](#order-item-management)
   - [Sales management](#sales-management)
+- [Testing](#testing)
 
 
 ## Database
@@ -542,3 +543,6 @@ Content-Type: application/json
 
 The `sales/items` endpoints read from the `sales_summary` view, and the `sales/daily-summary` endpoints read from the `daily_sales` table. Date format is YYYY-MM-DD.
 
+## Testing
+
+Manual test requests covering all API endpoint categories are provided in [requests.http](requests.http).
